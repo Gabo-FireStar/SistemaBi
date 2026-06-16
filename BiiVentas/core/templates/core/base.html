@@ -10,12 +10,18 @@
 <body>
     <header class="topbar">
         <span class="topbar__brand">BiiVentas</span>
+        {% with url_name=request.resolver_match.url_name %}
         <nav class="nav">
-            <a class="nav__link nav__link--active" href="{% url 'core:empresa' %}">Empresa</a>
-            <a class="nav__link nav__link--soon" href="#" title="Próximamente">Clientes</a>
-            <a class="nav__link nav__link--soon" href="#" title="Próximamente">Productos</a>
-            <a class="nav__link nav__link--soon" href="#" title="Próximamente">Ventas</a>
+            <a class="nav__link {% if url_name == 'empresa' %}nav__link--active{% endif %}"
+               href="{% url 'core:empresa' %}">Empresa</a>
+            <a class="nav__link {% if url_name == 'dashboard' %}nav__link--active{% endif %}"
+               href="{% url 'core:dashboard' %}">Análisis</a>
+            <a class="nav__link {% if url_name == 'ventas' %}nav__link--active{% endif %}"
+               href="{% url 'core:ventas' %}">Ventas</a>
+            <a class="nav__link {% if url_name == 'clientes' %}nav__link--active{% endif %}"
+               href="{% url 'core:clientes' %}">Clientes</a>
         </nav>
+        {% endwith %}
     </header>
 
     <main class="container">

@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}BiiVentas · Análisis{% endblock %}
+
+{% block content %}
+    {{ data|json_script:"dashboard-data" }}
+
+    {% if data.errores %}
+        <div class="alert">
+            <strong>Algunos datos no se pudieron cargar:</strong>
+            <ul>
+                {% for e in data.errores %}<li>{{ e }}</li>{% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <section class="kpis">
+        <div class="kpi">
+            <span class="kpi__label">Clientes</span>
+            <span class="kpi__value">{{ data.kpis.clientes }}</span>
+        </div>
+        <div class="kpi">
+            <span class="kpi__label">Productos</span>
+            <span class="kpi__value">{{ data.kpis.productos }}</span>
+        </div>
+        <div class="kpi">
+            <span class="kpi__label">Vendedores</span>
+            <span class="kpi__value">{{ data.kpis.vendedores }}</span>
+        </div>
+        <div class="kpi">
+            <span class="kpi__label">Sucursales</span>
+            <span class="kpi__value">{{ data.kpis.sucursales }}</span>
+        </div>
+        <div class="kpi">
+            <span class="kpi__label">Pedidos</span>
+            <span class="kpi__value">{{ data.kpis.pedidos }}</span>
+        </div>
+        <div class="kpi kpi--alert">
+            <span class="kpi__label">Valor inventario</span>
+            <span class="kpi__value">${{ data.kpis.valor_inventario|floatformat:0 }}</span>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-card chart-card--lg">
+            <h2>Pedidos por mes <small>(tendencia)</small></h2>
+            <canvas id="chartPedidosMes"></canvas>
+        </div>
+        <div class="chart-card">
+            <h2>Top 10 productos pedidos</h2>
+            <canvas id="chartTopProductos"></canvas>
+        </div>
+        <div class="chart-card chart-card--lg">
+            <h2>Valor de inventario por departamento</h2>
+            <canvas id="chartInventario"></canvas>
+        </div>
+        <div class="chart-card">
+            <h2>Vendedores por provincia</h2>
+            <canvas id="chartVendedoresProv"></canvas>
+        </div>
+        <div class="chart-card chart-card--md">
+            <h2>Clientes por provincia</h2>
+            <canvas id="chartClientesProv"></canvas>
+        </div>
+        <div class="chart-card chart-card--md">
+            <h2>Clientes por grupo</h2>
+            <canvas id="chartClientesGrupo"></canvas>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="{% static 'core/js/dashboard.js' %}"></script>
+{% endblock %}

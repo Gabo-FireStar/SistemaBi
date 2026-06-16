@@ -1,0 +1,92 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}BiiVentas · Clientes potenciales{% endblock %}
+
+{% block content %}
+    <form class="filtros" method="get">
+        <label>Desde
+            <input type="date" name="desde" value="{{ desde }}">
+        </label>
+        <label>Hasta
+            <input type="date" name="hasta" value="{{ hasta }}">
+        </label>
+        <label>Muestra (n)
+            <input type="number" name="n" min="100" max="22269" step="100" value="{{ n }}">
+        </label>
+        <button type="submit">Calcular</button>
+    </form>
+
+    {% if error %}
+        <div class="alert">
+            <strong>No se pudo calcular.</strong>
+            <p>{{ error }}</p>
+        </div>
+    {% elif data %}
+        {{ data|json_script:"clientes-data" }}
+
+        <section class="kpis">
+            <div class="kpi">
+                <span class="kpi__label">Total clientes</span>
+                <span class="kpi__value">{{ data.total_clientes }}</span>
+            </div>
+            <div class="kpi kpi--alert">
+                <span class="kpi__label">Potenciales (estimado)</span>
+                <span class="kpi__value">{{ data.estimado_sin_comprar }}</span>
+                <span class="kpi__hint">clientes sin comprar en el período</span>
+            </div>
+            <div class="kpi">
+                <span class="kpi__label">% sin comprar</span>
+                <span class="kpi__value">{{ data.p_sin_comprar }}%</span>
+                <span class="kpi__hint">± {{ data.margen_error }} · IC95 {{ data.ic95.0 }}–{{ data.ic95.1 }}%</span>
+            </div>
+            <div class="kpi">
+                <span class="kpi__label">Compradores</span>
+                <span class="kpi__value">{{ data.compradores }}</span>
+            </div>
+            <div class="kpi">
+                <span class="kpi__label">Muestra (n)</span>
+                <span class="kpi__value">{{ data.muestra_n }}</span>
+            </div>
+        </section>
+
+        <section class="charts">
+            <div class="chart-card chart-card--lg">
+                <h2>Potencial por provincia <small>(clientes sin comprar)</small></h2>
+                <canvas id="cChartProv"></canvas>
+            </div>
+            <div class="chart-card chart-card--sm">
+                <h2>Potencial por grupo</h2>
+                <canvas id="cChartGrupo"></canvas>
+            </div>
+            <div class="chart-card chart-card--full">
+                <h2>Penetración por provincia</h2>
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Provincia</th>
+                            <th class="num">Clientes</th>
+                            <th class="num">Compradores</th>
+                            <th class="num">Sin comprar</th>
+                            <th class="num">Penetración</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in data.potencial_por_provincia %}
+                        <tr>
+                            <td>{{ f.segmento }}</td>
+                            <td class="num">{{ f.clientes }}</td>
+                            <td class="num">{{ f.compradores }}</td>
+                            <td class="num">{{ f.sin_comprar }}</td>
+                            <td class="num">{{ f.penetracion }}%</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+        <script src="{% static 'core/js/clientes.js' %}"></script>
+    {% endif %}
+{% endblock %}

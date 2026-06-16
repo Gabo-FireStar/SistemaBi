@@ -135,3 +135,15 @@ INSOFT_API = {
     'PCOD_EMPRESA': os.getenv('INSOFT_PCOD_EMPRESA', ''),
     'TIMEOUT': int(os.getenv('INSOFT_API_TIMEOUT', '30')),
 }
+
+
+# === Caché ===
+# Guarda en disco los resultados de análisis para NO llamar a la API en cada
+# visita (evita traer los ~18 MB de /cliente repetidamente). TTL definido en
+# core/services/analytics_service.py (RAW_TTL).
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+        'LOCATION': BASE_DIR / '.cache',
+    }
+}

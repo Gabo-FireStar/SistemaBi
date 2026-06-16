@@ -4,6 +4,8 @@
      --primario : #2b579a  (azul oficina)
      --fondo    : #f3f4f6  (gris claro)
      --texto    : #1f2937  (gris oscuro)
+   Layout adaptativo: tarjetas de distinto tamaño (grid 12 col),
+   alineación con flex y leyendas destacadas.
    ============================================================ */
 
 :root {
@@ -11,7 +13,6 @@
     --fondo: #f3f4f6;
     --texto: #1f2937;
 
-    /* Derivados neutros (no cuentan como color base) */
     --blanco: #ffffff;
     --borde: #e5e7eb;
     --texto-tenue: #6b7280;
@@ -31,7 +32,7 @@ body {
     min-height: 100vh;
 }
 
-/* --- Barra superior --- */
+/* --- Barra superior + navegación --- */
 .topbar {
     background: var(--primario);
     color: var(--blanco);
@@ -49,7 +50,6 @@ body {
     letter-spacing: 0.3px;
 }
 
-/* --- Navegación --- */
 .nav {
     display: flex;
     gap: 0.25rem;
@@ -82,16 +82,12 @@ body {
     cursor: not-allowed;
 }
 
-.nav__link--soon:hover {
-    background: transparent;
-    opacity: 0.5;
-}
-
-/* --- Contenedor centrado --- */
+/* --- Contenedor fluido --- */
 .container {
-    max-width: 720px;
+    width: 92%;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 2.5rem 1.5rem;
+    padding: 2rem 0;
 }
 
 /* --- Tarjeta de empresa --- */
@@ -101,6 +97,8 @@ body {
     border-radius: 12px;
     padding: 2rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    max-width: 760px;
+    margin: 0 auto;
 }
 
 .card__head {
@@ -124,7 +122,6 @@ body {
     font-size: 1.4rem;
     font-weight: 700;
     margin-top: 0.6rem;
-    color: var(--texto);
 }
 
 .card__subtitle {
@@ -133,11 +130,15 @@ body {
     margin-top: 0.3rem;
 }
 
-/* --- Grilla de datos --- */
+/* --- Datos de empresa: alineados con flex --- */
 .data {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+}
+
+.data__item {
+    flex: 1 1 200px;
 }
 
 .data__item dt {
@@ -150,11 +151,10 @@ body {
 
 .data__item dd {
     font-size: 0.95rem;
-    color: var(--texto);
     word-break: break-word;
 }
 
-/* --- Alertas / errores --- */
+/* --- Alertas --- */
 .alert {
     background: var(--blanco);
     border: 1px solid var(--borde);
@@ -169,9 +169,211 @@ body {
     font-size: 0.9rem;
 }
 
-/* --- Responsivo --- */
+.alert ul {
+    margin-top: 0.5rem;
+    margin-left: 1.2rem;
+    font-size: 0.85rem;
+    color: var(--texto-tenue);
+}
+
+/* --- KPIs: fila flexible, se reparten y crecen --- */
+.kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.kpi {
+    flex: 1 1 160px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.kpi--alert {
+    border-left: 4px solid var(--primario);
+}
+
+.kpi__label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--texto-tenue);
+}
+
+.kpi__value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primario);
+    line-height: 1.1;
+}
+
+.kpi__hint {
+    font-size: 0.7rem;
+    color: var(--texto-tenue);
+}
+
+/* ============================================================
+   GRÁFICOS — grid de 12 columnas con tamaños variables.
+   grid-auto-flow: dense → las tarjetas se "desplazan" y rellenan
+   huecos, dando un tablero dinámico (no todo del mismo tamaño).
+   ============================================================ */
+.charts {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.25rem;
+    grid-auto-flow: row dense;
+    align-items: start;
+}
+
+.chart-card {
+    grid-column: span 12;            /* base (móvil): ancho completo */
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Leyenda/título destacado de cada tarjeta */
+.chart-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primario);
+    margin-bottom: 0.85rem;
+    padding-left: 0.6rem;
+    border-left: 3px solid var(--primario);
+}
+
+.chart-card h2 small {
+    font-weight: 500;
+    color: var(--texto-tenue);
+    font-size: 0.78rem;
+}
+
+.chart-card canvas {
+    flex: 1;
+    width: 100% !important;
+    max-height: 320px;
+}
+
+/* Tablas dentro de tarjetas */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.tabla th,
+.tabla td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+.tabla th {
+    color: var(--texto-tenue);
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+}
+
+.tabla td.num,
+.tabla th.num {
+    text-align: right;
+}
+
+/* --- Filtros (formularios) --- */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.filtros label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--texto-tenue);
+}
+
+.filtros input {
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.9rem;
+    color: var(--texto);
+}
+
+.filtros button {
+    background: var(--primario);
+    color: var(--blanco);
+    border: none;
+    border-radius: 6px;
+    padding: 0.55rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filtros button:hover {
+    opacity: 0.92;
+}
+
+/* ============================================================
+   RESPONSIVE — no mobile-first: base fluida + breakpoints que
+   reparten el ancho en % y asignan tamaños a las tarjetas.
+   ============================================================ */
+
+/* Tablet (>=640px): 2 columnas de medios */
+@media (min-width: 640px) {
+    .chart-card { grid-column: span 6; }
+    .chart-card--sm { grid-column: span 6; }
+    .chart-card--md { grid-column: span 6; }
+    .chart-card--lg { grid-column: span 12; }
+    .chart-card--full { grid-column: span 12; }
+}
+
+/* Escritorio (>=1024px): tamaños variados sobre 12 columnas */
+@media (min-width: 1024px) {
+    .container { width: 90%; }
+
+    .chart-card { grid-column: span 4; }   /* por defecto: tercio */
+    .chart-card--sm { grid-column: span 3; }
+    .chart-card--md { grid-column: span 6; }
+    .chart-card--lg { grid-column: span 8; }
+    .chart-card--full { grid-column: span 12; }
+
+    /* las tarjetas grandes muestran gráficos más altos */
+    .chart-card--lg canvas,
+    .chart-card--full canvas { max-height: 380px; }
+}
+
+/* Pantallas grandes (>=1440px) */
+@media (min-width: 1440px) {
+    .container { max-width: 1320px; }
+}
+
+/* Móvil pequeño (<=540px) */
 @media (max-width: 540px) {
-    .data {
-        grid-template-columns: 1fr;
-    }
+    .filtros { flex-direction: column; align-items: stretch; }
 }

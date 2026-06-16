@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}BiiVentas · Ventas{% endblock %}
+
+{% block content %}
+    <form class="filtros" method="get">
+        <label>Desde
+            <input type="date" name="desde" value="{{ desde }}">
+        </label>
+        <label>Hasta
+            <input type="date" name="hasta" value="{{ hasta }}">
+        </label>
+        <button type="submit">Aplicar</button>
+    </form>
+
+    {% if error %}
+        <div class="alert">
+            <strong>No se pudieron cargar las ventas.</strong>
+            <p>{{ error }}</p>
+        </div>
+    {% elif data %}
+        {{ data|json_script:"ventas-data" }}
+
+        <section class="kpis">
+            <div class="kpi kpi--alert">
+                <span class="kpi__label">Venta total</span>
+                <span class="kpi__value">${{ data.total_venta|floatformat:0 }}</span>
+            </div>
+            <div class="kpi">
+                <span class="kpi__label">Utilidad</span>
+                <span class="kpi__value">${{ data.total_utilidad|floatformat:0 }}</span>
+            </div>
+            <div class="kpi">
+                <span class="kpi__label">Transacciones</span>
+                <span class="kpi__value">{{ data.total_transacciones }}</span>
+            </div>
+            <div class="kpi">
+                <span class="kpi__label">Ticket promedio</span>
+                <span class="kpi__value">${{ data.ticket_promedio|floatformat:2 }}</span>
+            </div>
+            <div class="kpi">
+                <span class="kpi__label">Unidades</span>
+                <span class="kpi__value">{{ data.total_cantidad|floatformat:0 }}</span>
+            </div>
+        </section>
+
+        <section class="charts">
+            <div class="chart-card chart-card--full">
+                <h2>Ventas por día</h2>
+                <canvas id="vChartDia"></canvas>
+            </div>
+            <div class="chart-card chart-card--lg">
+                <h2>Top 10 productos <small>(por venta)</small></h2>
+                <canvas id="vChartProd"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>Ventas por vendedor</h2>
+                <canvas id="vChartVend"></canvas>
+            </div>
+            <div class="chart-card chart-card--md">
+                <h2>Ventas por sucursal</h2>
+                <canvas id="vChartSuc"></canvas>
+            </div>
+            <div class="chart-card chart-card--md">
+                <h2>Transacciones por tipo de documento</h2>
+                <canvas id="vChartTipo"></canvas>
+            </div>
+        </section>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+        <script src="{% static 'core/js/ventas.js' %}"></script>
+    {% endif %}
+{% endblock %}
