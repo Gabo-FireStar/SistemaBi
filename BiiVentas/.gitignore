@@ -1,0 +1,19 @@
+/agent
+
+# Entorno virtual
+venv/
+
+# Variables de entorno / credenciales
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Base de datos local
+db.sqlite3
+
+# Editores
+.vscode/
+.idea/

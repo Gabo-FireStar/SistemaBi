@@ -1,0 +1,49 @@
+{% extends 'core/base.html' %}
+
+{% block title %}BiiVentas · Empresa{% endblock %}
+
+{% block content %}
+    {% if error %}
+        <div class="alert">
+            <strong>No se pudieron cargar los datos.</strong>
+            <p>{{ error }}</p>
+        </div>
+    {% elif empresa %}
+        <section class="card">
+            <div class="card__head">
+                <span class="card__badge">{{ empresa.codEmpresa }}</span>
+                <h1 class="card__title">{{ empresa.nombre }}</h1>
+                <p class="card__subtitle">{{ empresa.actividadEconomica }}</p>
+            </div>
+
+            <dl class="data">
+                <div class="data__item">
+                    <dt>RUC</dt>
+                    <dd>{{ empresa.ruc|default:"—" }}</dd>
+                </div>
+                <div class="data__item">
+                    <dt>Correo</dt>
+                    <dd>{{ empresa.correo|default:"—" }}</dd>
+                </div>
+                <div class="data__item">
+                    <dt>Teléfono</dt>
+                    <dd>{{ empresa.telefono|default:"—" }}</dd>
+                </div>
+                <div class="data__item">
+                    <dt>Dirección</dt>
+                    <dd>{{ empresa.direccion|default:"—" }}</dd>
+                </div>
+                <div class="data__item">
+                    <dt>País de operación</dt>
+                    <dd>{{ empresa.paisOperacion|default:"—" }}</dd>
+                </div>
+                <div class="data__item">
+                    <dt>N.º de registro</dt>
+                    <dd>{{ empresa.nroRegistro|default:"—" }}</dd>
+                </div>
+            </dl>
+        </section>
+    {% else %}
+        <div class="alert">No hay datos de empresa para mostrar.</div>
+    {% endif %}
+{% endblock %}

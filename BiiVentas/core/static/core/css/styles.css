@@ -1,0 +1,177 @@
+/* ============================================================
+   BiiVentas — diseño minimalista, estética de oficina
+   Paleta (3 colores base):
+     --primario : #2b579a  (azul oficina)
+     --fondo    : #f3f4f6  (gris claro)
+     --texto    : #1f2937  (gris oscuro)
+   ============================================================ */
+
+:root {
+    --primario: #2b579a;
+    --fondo: #f3f4f6;
+    --texto: #1f2937;
+
+    /* Derivados neutros (no cuentan como color base) */
+    --blanco: #ffffff;
+    --borde: #e5e7eb;
+    --texto-tenue: #6b7280;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* --- Barra superior --- */
+.topbar {
+    background: var(--primario);
+    color: var(--blanco);
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.topbar__brand {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* --- Navegación --- */
+.nav {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+}
+
+.nav__link {
+    color: var(--blanco);
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    opacity: 0.85;
+    transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.nav__link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    opacity: 1;
+}
+
+.nav__link--active {
+    background: rgba(255, 255, 255, 0.18);
+    opacity: 1;
+    font-weight: 600;
+}
+
+.nav__link--soon {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.nav__link--soon:hover {
+    background: transparent;
+    opacity: 0.5;
+}
+
+/* --- Contenedor centrado --- */
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+}
+
+/* --- Tarjeta de empresa --- */
+.card {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.card__head {
+    border-bottom: 1px solid var(--borde);
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.card__badge {
+    display: inline-block;
+    background: var(--fondo);
+    color: var(--primario);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+}
+
+.card__title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 0.6rem;
+    color: var(--texto);
+}
+
+.card__subtitle {
+    font-size: 0.9rem;
+    color: var(--texto-tenue);
+    margin-top: 0.3rem;
+}
+
+/* --- Grilla de datos --- */
+.data {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.data__item dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--texto-tenue);
+    margin-bottom: 0.2rem;
+}
+
+.data__item dd {
+    font-size: 0.95rem;
+    color: var(--texto);
+    word-break: break-word;
+}
+
+/* --- Alertas / errores --- */
+.alert {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--primario);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+}
+
+.alert p {
+    margin-top: 0.4rem;
+    color: var(--texto-tenue);
+    font-size: 0.9rem;
+}
+
+/* --- Responsivo --- */
+@media (max-width: 540px) {
+    .data {
+        grid-template-columns: 1fr;
+    }
+}
